@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>人狗合拍度测试</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fffdf9; --ink:#2b2a28; --ink2:#6b6761;
+    --line:#e6e0d6; --accent:#c2683f; --accent2:#f0e3d6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:430px;margin:0 auto;padding:18px 18px 40px}
+  .hide{display:none!important}
+
+  /* 首页 */
+  .hero{padding:34px 4px 10px;text-align:center}
+  .hero h1{font-size:26px;line-height:1.45;margin:0 0 14px;letter-spacing:.5px}
+  .hero p{color:var(--ink2);font-size:14px;line-height:1.9;margin:0 0 6px}
+  .badge{display:inline-block;margin:16px 0 22px;padding:6px 14px;border-radius:999px;
+    background:var(--accent2);color:#8a4a28;font-size:12.5px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;
+    background:var(--accent);color:#fff;font-weight:600}
+  .btn:active{opacity:.86}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .tip{text-align:center;color:#a09a92;font-size:12px;margin-top:14px}
+
+  /* 题目 */
+  .qnum{display:flex;justify-content:space-between;align-items:center;
+    color:var(--ink2);font-size:13px;margin:8px 2px 12px}
+  .bar{height:5px;background:#e9e3d9;border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .28s ease}
+  .q{font-size:20px;line-height:1.6;margin:0 0 22px;font-weight:600}
+  .opts{display:grid;gap:11px}
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 16px;font-size:15.5px;line-height:1.5;text-align:left;color:var(--ink)}
+  .opt:active{background:#f2ece2;border-color:#d8cec0}
+
+  /* 结果 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 22px;text-align:center}
+  .card .kicker{font-size:12.5px;letter-spacing:2px;color:#a09a92}
+  .card .type{font-size:27px;font-weight:700;margin:10px 0 10px;letter-spacing:.5px;color:#8a4a28}
+  .card .oneline{font-size:15px;color:var(--ink2);line-height:1.75;margin:0 0 20px}
+  .zone{text-align:left;border-top:1px dashed var(--line);padding-top:16px;margin-top:4px}
+  .zone h4{font-size:13px;color:#a09a92;font-weight:600;margin:0 0 8px;letter-spacing:1px}
+  .zone ul{margin:0 0 16px;padding-left:18px;color:var(--ink);font-size:14.5px;line-height:1.9}
+  .zone p{margin:0;font-size:14.5px;line-height:1.9}
+  .foot{margin:22px 4px 0;text-align:center;color:#a09a92;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="s-intro">
+    <div class="hero">
+      <h1>你和你的狗<br>到底是哪种关系</h1>
+      <p>15 道题，3 分钟。</p>
+      <p>按平时它怎么对你、你怎么对它选，别想太久。</p>
+    </div>
+    <div style="text-align:center"><span class="badge">测完给一张能存的结果卡</span></div>
+    <button class="btn" id="start">开始测</button>
+    <div class="tip">结果仅供娱乐，不构成任何专业判断</div>
+  </section>
+
+  <!-- 题目 -->
+  <section id="s-quiz" class="hide">
+    <div class="qnum"><span id="qidx">第 1 / 15 题</span><span id="qleft"></span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <h2 class="q" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="btn ghost" id="back" style="margin-top:18px">上一题</button>
+  </section>
+
+  <!-- 结果 -->
+  <section id="s-result" class="hide">
+    <div class="card">
+      <div class="kicker">你们的合拍度</div>
+      <div class="type" id="rname"></div>
+      <p class="oneline" id="roneline"></p>
+      <div class="zone">
+        <h4>你们大概是这样的</h4>
+        <ul id="rlist"></ul>
+        <h4>能试着做的一件事</h4>
+        <p id="radvice"></p>
+      </div>
+    </div>
+    <div class="foot">把它存下来，发给另一个也养狗的人</div>
+    <button class="btn" id="again" style="margin-top:18px">再测一次</button>
+  </section>
+
+</div>
+
+<script>
+const RESULTS = {
+  A:{name:"灵魂伴侣型",one:"不用说话它就懂。",list:[
+    "出门不用交代，它也知道你要去哪",
+    "你对它的情绪，比对人还敏感",
+    "朋友说你俩像一对老夫老妻"],advice:"这种默契容易被当成理所当然。偶尔给它一个新任务、一条新路线，别让默契变成一成不变。"},
+  B:{name:"老母亲型",one:"你管它比管自己细。",list:[
+    "狗粮成分你背得下来",
+    "它打个喷嚏你能查半小时",
+    "手机相册九成是它"],advice:"你给得太多，它反而容易没主见。试着让它自己解决一次小问题，比如自己找玩具。"},
+  C:{name:"室友型",one:"各过各的，但谁也离不开谁。",list:[
+    "它不睡你的床，但你在哪个房间它就在门口",
+    "它不主动来找你，你一走它就在门口等",
+    "家里少一个都不对劲"],advice:"这种关系最容易被误读成不够亲。每周留 15 分钟只陪它，不刷手机。"},
+  D:{name:"热恋期型",one:"一天不摸就难受。",list:[
+    "出门想它，回家抱它",
+    "它的每张照片你都存着",
+    "你会跟它说话，还替它回答"],advice:"热恋期会过去，这是正常的。现在把规矩立好（能不能上床、能不能叫），比以后纠正容易。"},
+  E:{name:"冤家型",one:"它拆家你吼它，转头一起睡。",list:[
+    "家里有它咬坏的东西",
+    "你骂它的时候它在摇尾巴",
+    "气完你还是给它加餐"],advice:"你俩的问题通常不在它，在你的规矩不稳定。同一件事今天骂明天笑，它就学不会。"},
+  F:{name:"上下级型",one:"它是老板，你是打工的。",list:[
+    "它一叫你就起，它一哼你就问",
+    "它挑食你就换牌子",
+    "你说最后一次的时候，自己都不信"],advice:"这不是坏事，但要守一条底线：吃饭、出门、上床这三件必须你说了算，否则后面很难管。"},
+  G:{name:"兄弟型",one:"你俩一起疯。",list:[
+    "你们一起滚地板",
+    "它拆家你在旁边笑",
+    "你俩的合照永远是糊的"],advice:"这种关系最开心，也最容易忽略规矩。至少教会它一个停，兴奋时能刹住。"},
+  H:{name:"渐行渐远型",one:"你忙，它等。",list:[
+    "它现在不太主动找你",
+    "你回家它的反应越来越淡",
+    "你想不起来上次专门陪它是什么时候"],advice:"狗的记忆是按天算的。今天回家先坐地上陪它 5 分钟，比周末带它跑一天更有效。"}
+};
+const PRIORITY = ["A","B","D","G","C","E","F","H"];
+
+const QUESTIONS = [
+ {q:"你开门回家，它第一反应是",o:[["扑上来","D"],["抬眼看你一眼","C"],["叼玩具过来","G"],["在窝里不动","H"]]},
+ {q:"半夜它盯着你看，你会",o:[["抱上床","B"],["问它怎么了","G"],["装睡","C"],["叫它回去睡","F"]]},
+ {q:"你吃饭的时候，它在",o:[["蹲你脚边","B"],["趴远处看你","C"],["上桌边闻","E"],["自己吃自己的","H"]]},
+ {q:"它咬坏东西之后，你第一反应",o:[["先看它有没有受伤","B"],["先吼再心疼","E"],["拍下来发朋友","G"],["当没看见","H"]]},
+ {q:"你哭的时候，它",o:[["过来舔你","A"],["坐在旁边不动","C"],["躲起来","H"],["照常玩","G"]]},
+ {q:"给它拍照的时候",o:[["配合看镜头","A"],["永远拍糊","G"],["只拍得到屁股","C"],["要零食才给拍","E"]]},
+ {q:"你出门前，它",o:[["门口拦你","B"],["趴着看你走","C"],["叼鞋给你","G"],["继续睡","H"]]},
+ {q:"你洗澡的时候，它",o:[["门口守着","B"],["进来淋水","G"],["在外面叫","E"],["无所谓","H"]]},
+ {q:"你躺床上，它",o:[["上床贴着你","D"],["睡床下","C"],["睡门口","B"],["回自己窝","H"]]},
+ {q:"你叫它名字",o:[["立刻来","A"],["耳朵动一下","C"],["看你一眼不来","F"],["没反应","H"]]},
+ {q:"家里来陌生人，它",o:[["挡你前面","B"],["躲你身后","H"],["冲上去摇尾巴","G"],["一直叫","E"]]},
+ {q:"你玩手机不理它，它",o:[["把头拱过来","D"],["趴旁边叹气","B"],["叼玩具砸你","E"],["自己玩","C"]]},
+ {q:"下雨不能出门，它",o:[["在家跑酷","G"],["趴窗看","C"],["蔫着睡","H"],["照样要出门","E"]]},
+ {q:"带它见朋友，它",o:[["只认你","A"],["跟谁都亲","G"],["躲你腿后","H"],["满场跑","E"]]},
+ {q:"让你用一个词形容它",o:[["家人","A"],["孩子","B"],["朋友","G"],["祖宗","F"]]}
+];
+
+let idx = 0, score = {}, history = [];
+
+const $ = id => document.getElementById(id);
+const sIntro=$("s-intro"), sQuiz=$("s-quiz"), sResult=$("s-result");
+
+function reset(){ idx=0; score={}; history=[]; }
+function add(l, n){ score[l]=(score[l]||0)+n; }
+
+function render(){
+  const q = QUESTIONS[idx];
+  $("qidx").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("qbar").style.width = ((idx)/QUESTIONS.length*100) + "%";
+  $("qtext").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach(([text,type])=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent=text;
+    b.onclick=()=>{ add(type,1); history.push(type); idx++; if(idx<QUESTIONS.length){render();} else {showResult();} };
+    box.appendChild(b);
+  });
+  $("qleft").textContent = "剩 " + (QUESTIONS.length-idx) + " 题";
+}
+
+function showResult(){
+  let best = PRIORITY[0];
+  PRIORITY.forEach(k=>{ if((score[k]||0) > (score[best]||0)) best = k; });
+  const r = RESULTS[best];
+  $("rname").textContent = r.name;
+  $("roneline").textContent = r.one;
+  $("rlist").innerHTML = r.list.map(t=>"<li>"+t+"</li>").join("");
+  $("radvice").textContent = r.advice;
+  sQuiz.classList.add("hide"); sResult.classList.remove("hide");
+  window.scrollTo(0,0);
+}
+
+$("start").onclick = ()=>{ reset(); sIntro.classList.add("hide"); sQuiz.classList.remove("hide"); render(); };
+$("back").onclick = ()=>{ if(idx>0){ idx--; const last=history.pop(); score[last]=(score[last]||1)-1; if(score[last]<=0) delete score[last]; render(); } };
+$("again").onclick = ()=>{ reset(); sResult.classList.add("hide"); sIntro.classList.remove("hide"); window.scrollTo(0,0); };
+</script>
+</body>
+</html>
