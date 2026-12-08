@@ -15,7 +15,6 @@
   .wrap{max-width:430px;margin:0 auto;padding:18px 18px 40px}
   .hide{display:none!important}
 
-  /* 首页 */
   .hero{padding:34px 4px 10px;text-align:center}
   .hero h1{font-size:26px;line-height:1.45;margin:0 0 14px;letter-spacing:.5px}
   .hero p{color:var(--ink2);font-size:14px;line-height:1.9;margin:0 0 6px}
@@ -27,18 +26,16 @@
   .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
   .tip{text-align:center;color:#a09a92;font-size:12px;margin-top:14px}
 
-  /* 题目 */
   .qnum{display:flex;justify-content:space-between;align-items:center;
     color:var(--ink2);font-size:13px;margin:8px 2px 12px}
   .bar{height:5px;background:#e9e3d9;border-radius:99px;overflow:hidden;margin-bottom:22px}
   .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .28s ease}
-  .q{font-size:20px;line-height:1.6;margin:0 0 22px;font-weight:600}
-  .opts{display:grid;gap:11px}
-  .opt{background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:15px 16px;font-size:15.5px;line-height:1.5;text-align:left;color:var(--ink)}
+  .q{font-size:19px;line-height:1.55;margin:0 0 18px;font-weight:600}
+  .opts{display:grid;gap:10px}
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:14px 15px;font-size:15px;line-height:1.45;text-align:left;color:var(--ink)}
   .opt:active{background:#f2ece2;border-color:#d8cec0}
 
-  /* 结果 */
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;
     padding:26px 22px;text-align:center}
   .card .kicker{font-size:12.5px;letter-spacing:2px;color:#a09a92}
@@ -54,7 +51,6 @@
 <body>
 <div class="wrap">
 
-  <!-- 首页 -->
   <section id="s-intro">
     <div class="hero">
       <h1>你和你的狗<br>到底是哪种关系</h1>
@@ -66,16 +62,14 @@
     <div class="tip">结果仅供娱乐，不构成任何专业判断</div>
   </section>
 
-  <!-- 题目 -->
   <section id="s-quiz" class="hide">
     <div class="qnum"><span id="qidx">第 1 / 15 题</span><span id="qleft"></span></div>
     <div class="bar"><i id="qbar"></i></div>
     <h2 class="q" id="qtext"></h2>
     <div class="opts" id="opts"></div>
-    <button class="btn ghost" id="back" style="margin-top:18px">上一题</button>
+    <button class="btn ghost" id="back" style="margin-top:16px">上一题</button>
   </section>
 
-  <!-- 结果 -->
   <section id="s-result" class="hide">
     <div class="card">
       <div class="kicker">你们的合拍度</div>
@@ -132,41 +126,39 @@ const RESULTS = {
 const PRIORITY = ["A","B","D","G","C","E","F","H"];
 
 const QUESTIONS = [
- {q:"你开门回家，它第一反应是",o:[["扑上来","D"],["抬眼看你一眼","C"],["叼玩具过来","G"],["在窝里不动","H"]]},
- {q:"半夜它盯着你看，你会",o:[["抱上床","B"],["问它怎么了","G"],["装睡","C"],["叫它回去睡","F"]]},
- {q:"你吃饭的时候，它在",o:[["蹲你脚边","B"],["趴远处看你","C"],["上桌边闻","E"],["自己吃自己的","H"]]},
- {q:"它咬坏东西之后，你第一反应",o:[["先看它有没有受伤","B"],["先吼再心疼","E"],["拍下来发朋友","G"],["当没看见","H"]]},
- {q:"你哭的时候，它",o:[["过来舔你","A"],["坐在旁边不动","C"],["躲起来","H"],["照常玩","G"]]},
- {q:"给它拍照的时候",o:[["配合看镜头","A"],["永远拍糊","G"],["只拍得到屁股","C"],["要零食才给拍","E"]]},
- {q:"你出门前，它",o:[["门口拦你","B"],["趴着看你走","C"],["叼鞋给你","G"],["继续睡","H"]]},
- {q:"你洗澡的时候，它",o:[["门口守着","B"],["进来淋水","G"],["在外面叫","E"],["无所谓","H"]]},
- {q:"你躺床上，它",o:[["上床贴着你","D"],["睡床下","C"],["睡门口","B"],["回自己窝","H"]]},
- {q:"你叫它名字",o:[["立刻来","A"],["耳朵动一下","C"],["看你一眼不来","F"],["没反应","H"]]},
- {q:"家里来陌生人，它",o:[["挡你前面","B"],["躲你身后","H"],["冲上去摇尾巴","G"],["一直叫","E"]]},
- {q:"你玩手机不理它，它",o:[["把头拱过来","D"],["趴旁边叹气","B"],["叼玩具砸你","E"],["自己玩","C"]]},
- {q:"下雨不能出门，它",o:[["在家跑酷","G"],["趴窗看","C"],["蔫着睡","H"],["照样要出门","E"]]},
- {q:"带它见朋友，它",o:[["只认你","A"],["跟谁都亲","G"],["躲你腿后","H"],["满场跑","E"]]},
- {q:"让你用一个词形容它",o:[["家人","A"],["孩子","B"],["朋友","G"],["祖宗","F"]]}
+ {q:"你开门回家，它第一反应是",o:[["扑上来","D"],["抬眼看你一眼","C"],["叼玩具过来","G"],["在窝里不动","H"],["叫一声，然后继续躺着","E"]]},
+ {q:"半夜它盯着你看，你会",o:[["抱上床","D"],["问它怎么了","G"],["装睡","C"],["叫它回去睡","F"],["起身看它是不是不舒服","B"]]},
+ {q:"你吃饭的时候，它在",o:[["蹲你脚边","B"],["趴远处看你","C"],["上桌边闻","E"],["用爪子扒你腿","F"],["自己吃自己的","H"]]},
+ {q:"它咬坏东西之后，你第一反应",o:[["先看它有没有受伤","B"],["先吼再心疼","E"],["拍下来发朋友","G"],["当没看见","H"],["拿起来跟它讲道理","A"]]},
+ {q:"你哭的时候，它",o:[["过来舔你","A"],["坐在旁边不动","C"],["躲起来","H"],["照常玩","G"],["把玩具叼来给你","E"]]},
+ {q:"给它拍照的时候",o:[["配合看镜头","A"],["永远拍糊","G"],["只拍得到屁股","C"],["要零食才给拍","E"],["一看镜头就扭头","H"]]},
+ {q:"你出门前，它",o:[["门口拦你","B"],["趴着看你走","C"],["叼鞋给你","G"],["继续睡","H"],["趴门口哼两声","F"]]},
+ {q:"你洗澡的时候，它",o:[["门口守着","B"],["进来淋水","G"],["在外面叫","E"],["趴门口看你一眼就走","H"],["无所谓","C"]]},
+ {q:"你躺床上，它",o:[["上床贴着你","D"],["睡床下","C"],["睡门口","B"],["回自己窝","H"],["上来了又跳下去来回折腾","D"]]},
+ {q:"你叫它名字",o:[["立刻来","A"],["耳朵动一下","C"],["看你一眼不来","F"],["没反应","H"],["慢悠悠走来，像给你面子","F"]]},
+ {q:"家里来陌生人，它",o:[["挡你前面","B"],["躲你身后","H"],["冲上去摇尾巴","G"],["一直叫","E"],["看你反应再决定","A"]]},
+ {q:"你玩手机不理它，它",o:[["把头拱过来","D"],["趴旁边叹气","B"],["叼玩具砸你","E"],["自己玩","C"],["直接坐你手机上","F"]]},
+ {q:"下雨不能出门，它",o:[["在家跑酷","G"],["趴窗看","C"],["蔫着睡","H"],["照样要出门","E"],["满屋子跟着你转","D"]]},
+ {q:"带它见朋友，它",o:[["只认你","A"],["跟谁都亲","G"],["躲你腿后","H"],["满场跑","E"],["一直回头找你","A"]]},
+ {q:"让你用一个词形容它",o:[["家人","A"],["孩子","B"],["朋友","G"],["祖宗","F"],["室友","C"]]}
 ];
 
 let idx = 0, score = {}, history = [];
-
 const $ = id => document.getElementById(id);
 const sIntro=$("s-intro"), sQuiz=$("s-quiz"), sResult=$("s-result");
-
 function reset(){ idx=0; score={}; history=[]; }
-function add(l, n){ score[l]=(score[l]||0)+n; }
+function add(l,n){ score[l]=(score[l]||0)+n; }
 
 function render(){
   const q = QUESTIONS[idx];
   $("qidx").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
-  $("qbar").style.width = ((idx)/QUESTIONS.length*100) + "%";
+  $("qbar").style.width = (idx/QUESTIONS.length*100) + "%";
   $("qtext").textContent = q.q;
   const box = $("opts"); box.innerHTML = "";
   q.o.forEach(([text,type])=>{
     const b=document.createElement("button");
     b.className="opt"; b.textContent=text;
-    b.onclick=()=>{ add(type,1); history.push(type); idx++; if(idx<QUESTIONS.length){render();} else {showResult();} };
+    b.onclick=()=>{ add(type,1); history.push(type); idx++; idx<QUESTIONS.length?render():showResult(); };
     box.appendChild(b);
   });
   $("qleft").textContent = "剩 " + (QUESTIONS.length-idx) + " 题";
