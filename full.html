@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>人宠合拍度测试 · 完整版</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fffdf9; --ink:#2b2a28; --ink2:#6b6761;
+    --line:#e6e0d6; --accent:#c2683f; --accent2:#f0e3d6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:430px;margin:0 auto;padding:18px 18px 46px}
+  .hide{display:none!important}
+  .hero{padding:32px 4px 8px;text-align:center}
+  .hero h1{font-size:25px;line-height:1.45;margin:0 0 12px;letter-spacing:.4px}
+  .hero p{color:var(--ink2);font-size:13.5px;line-height:1.9;margin:0 0 5px}
+  .badge{display:inline-block;margin:14px 0 20px;padding:6px 14px;border-radius:999px;
+    background:var(--accent2);color:#8a4a28;font-size:12.5px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16.5px;
+    background:var(--accent);color:#fff;font-weight:600}
+  .btn:active{opacity:.86}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .tip{text-align:center;color:#a09a92;font-size:11.5px;margin-top:13px;line-height:1.8}
+  .gate{padding:56px 6px 30px;text-align:center}
+  .gate h2{font-size:21px;margin:0 0 10px}
+  .gate p{color:var(--ink2);font-size:13px;line-height:1.9;margin:0 0 24px}
+  .gate input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:13px;
+    background:var(--card);font-size:16.5px;text-align:center;letter-spacing:2px;color:var(--ink);outline:none}
+  .gate .err{color:#c0392b;font-size:13px;margin-top:11px;min-height:18px}
+  .qnum{display:flex;justify-content:space-between;align-items:center;color:var(--ink2);font-size:12.5px;margin:6px 2px 10px}
+  .bar{height:5px;background:#e9e3d9;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  .q{font-size:18.5px;line-height:1.55;margin:0 0 17px;font-weight:600}
+  .opts{display:grid;gap:10px}
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:14px 15px;font-size:15px;line-height:1.45;text-align:left;color:var(--ink)}
+  .opt:active{background:#f2ece2;border-color:#d8cec0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+  .card .kicker{font-size:12px;letter-spacing:2px;color:#a09a92;text-align:center}
+  .card .type{font-size:26px;font-weight:700;margin:10px 0 8px;text-align:center;color:#8a4a28}
+  .card .oneline{font-size:14.5px;color:var(--ink2);line-height:1.75;text-align:center;margin:0 0 18px}
+  .zone{border-top:1px dashed var(--line);padding-top:15px;margin-top:6px}
+  .zone h4{font-size:12.5px;color:#a09a92;font-weight:600;margin:0 0 7px;letter-spacing:1px}
+  .zone ul{margin:0 0 14px;padding-left:17px;font-size:14px;line-height:1.85}
+  .zone p{margin:0 0 14px;font-size:14px;line-height:1.85}
+  .foot{margin:20px 4px 0;text-align:center;color:#a09a92;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="s-gate">
+    <div class="gate">
+      <h2>请输入激活码</h2>
+      <p>激活码在下单后由我发送<br>同一个手机只需输入一次</p>
+      <input id="codeInput" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+      <div class="err" id="codeErr"></div>
+      <button class="btn" id="codeGo" style="margin-top:8px">进入测试</button>
+    </div>
+  </section>
+
+  <section id="s-intro" class="hide">
+    <div class="hero">
+      <h1>你和它<br>到底是哪种关系</h1>
+      <p>48 道题，约 8 分钟。</p>
+      <p>猫、狗、鸟、兔都适用，按平时它怎么对你选。</p>
+    </div>
+    <div style="text-align:center"><span class="badge">12 种关系 · 完整报告</span></div>
+    <button class="btn" id="start">开始测</button>
+    <div class="tip">娱乐向内容，不构成任何专业判断</div>
+  </section>
+
+  <section id="s-quiz" class="hide">
+    <div class="qnum"><span id="qidx">第 1 / 48 题</span><span id="qleft"></span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <h2 class="q" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="btn ghost" id="back" style="margin-top:14px">上一题</button>
+  </section>
+
+  <section id="s-result" class="hide">
+    <div class="card">
+      <div class="kicker">你们的合拍度</div>
+      <div class="type" id="rname"></div>
+      <p class="oneline" id="roneline"></p>
+      <div class="zone" id="rzone"></div>
+    </div>
+    <div class="foot">结果可以截图保存，发给另一个也养宠物的人</div>
+    <button class="btn" id="again" style="margin-top:16px">再测一次</button>
+  </section>
+
+</div>
+<script>
+const RESULTS = {
+ A:{n:"灵魂伴侣型",o:"不用说话它就懂。",
+   day:["早上你没起，它已经在床边等着，不出声","你叹气一声，它就把头搁在你腿上","出门不用交代，它知道你今天回不回来吃饭"],
+   risk:["把默契当理所当然，一整周没专门陪它","它的一点小变化你没注意，等到明显时已经晚了","你以为它懂，其实它只是在忍"],
+   plan:["第一周：每天回家先蹲下跟它对看十秒","第二周：换一条没走过的路线散步","第三周：教它一个新动作，看它学得多快","第四周：给它一个只属于它的角落"]},
+ B:{n:"老母亲型",o:"你管它比管自己细。",
+   day:["狗粮成分你背得下来，换牌子要查三天","它打个喷嚏你能查半小时","它的体检时间比你的记得清"],
+   risk:["你替它做太多决定，它越来越没主见","一点小病你就慌，反而让它紧张","你把所有时间给它，自己没剩什么"],
+   plan:["第一周：让它自己解决一次小问题","第二周：一天里留两小时完全不看它","第三周：把零食改成需要它动脑才能拿到","第四周：列一张你为它做的事，划掉三件不必要"]},
+ C:{n:"室友型",o:"各过各的，但谁也离不开谁。",
+   day:["它不睡你的床，但你在哪个房间它就在门口","它不主动来找你，你一走它就在门口等","你们一天说不上几句话，但家里少一个都不对劲"],
+   risk:["把安静当成疏远，其实它一直在","一个月没专门陪它，你也没察觉","你忙起来就忘了它也需要事做"],
+   plan:["第一周：每天留十五分钟只陪它，不刷手机","第二周：给它一个能自己玩的玩具","第三周：带它去一次没去过的地方","第四周：观察它在哪个时间段最想你"]},
+ D:{n:"热恋期型",o:"一天不摸就难受。",
+   day:["出门想它，回家第一件事是抱它","它的每张照片你都存着","你会跟它说话，还替它回答"],
+   risk:["规矩没立，以后纠正很难","你太黏，它反而学不会独处","热恋期过去你会失落，容易误判成不爱了"],
+   plan:["第一周：定三条底线（上床/叫/吃饭）并守住","第二周：每天让它独处半小时","第三周：把抱它改成陪它玩，动起来","第四周：记录一次它自己安静待着的时长"]},
+ E:{n:"冤家型",o:"它拆家你吼它，转头一起睡。",
+   day:["家里有它咬坏的东西，你还留着","你骂它的时候它在摇尾巴","气完你还是给它加餐"],
+   risk:["同一件事今天骂明天笑，它学不会","你的情绪它全接住了，会变得紧张","气头上说的话它记不住，但你的态度它记得"],
+   plan:["第一周：只挑一件事立规矩，其余先放过","第二周：它做对时立刻给奖励，别等","第三周：把吼改成短口令，一个字","第四周：记录一次它主动做对的时候"]},
+ F:{n:"上下级型",o:"它是老板，你是打工的。",
+   day:["它一叫你就起，它一哼你就问","它挑食你就换牌子","你说最后一次的时候，自己都不信"],
+   risk:["吃饭、出门、上床三件事一让再让，后面很难管","它用叫换来一切，你会越来越累","你以为在宠它，其实在给自己挖坑"],
+   plan:["第一周：三件事里挑一件，改成你说了算","第二周：它叫的时候先等十秒再回应","第三周：让它为零食做一个小动作","第四周：固定吃饭和散步时间"]},
+ G:{n:"兄弟型",o:"你俩一起疯。",
+   day:["你们一起滚地板","它拆家你在旁边笑","你俩的合照永远是糊的"],
+   risk:["玩得太野，它不知道什么时候该停","兴奋时叫不住，出门容易出事","你把它当兄弟，忘了它需要你定规矩"],
+   plan:["第一周：教会它一个「停」","第二周：兴奋时练三次停","第三周：带它去人多的地方练一次","第四周：把玩和训练分开时段"]},
+ H:{n:"渐行渐远型",o:"你忙，它等。",
+   day:["它现在不太主动找你","你回家它的反应越来越淡","你想不起来上次专门陪它是什么时候"],
+   risk:["它的世界只有你，你的世界很大","关系是慢慢淡的，不会突然报警","等它老了，你会后悔这段时间"],
+   plan:["第一周：每天回家先坐地上陪它五分钟","第二周：固定一个每天必做的小仪式","第三周：周末带它出一趟门","第四周：拍一张它的照片存下来"]},
+ I:{n:"同事型",o:"配合默契，不多话。",
+   day:["出门它自己到门口等，不用叫","吃饭时间它准时出现，吃完就走","你们互不打扰，但事情都办得顺"],
+   risk:["太顺了，容易没有温度","它可能只是在配合你的节奏","关系里少了点玩的部分"],
+   plan:["第一周：加一次纯玩，不带任何目的","第二周：换一个它做主的游戏","第三周：试着跟它多说几句话","第四周：记录一次它主动找你"]},
+ J:{n:"师徒型",o:"你在教，它在学。",
+   day:["你教的动作它学得比你想的快","它做错你会重来一遍","你开始研究怎么教得更好"],
+   risk:["只教不玩，关系会变成功课","进度焦虑，它慢一点你就急","你把它当学生，忘了它也是伙伴"],
+   plan:["第一周：教一个新动作，拆成三步","第二周：每天只练五分钟，不贪多","第三周：教会后换一个新场景复习","第四周：留一天完全不训练，只玩"]},
+ K:{n:"守护型",o:"它守着你。",
+   day:["你上厕所它守门口","你情绪不好它就贴过来","有人靠近它会先看你一眼"],
+   risk:["它太黏你，容易分离焦虑","你不在它会一直等","它把看家当成工作，压力很大"],
+   plan:["第一周：每天让它独处半小时","第二周：出门前不告别，回来不夸张","第三周：给它一个能自己待着的窝","第四周：让别人也喂它一次"]},
+ L:{n:"搭子型",o:"一起出门，一起动。",
+   day:["散步是你们每天固定的节目","它一看你拿牵引绳就跳起来","你们去过很多地方，它都记得"],
+   risk:["只动不静，它学不会安静待着","雨天出不去，它可能会闹","运动量一旦跟不上，问题就来了"],
+   plan:["第一周：加一次室内安静游戏","第二周：下雨天试一次不出门","第三周：换一条新路线","第四周：记录一次它安静待着的时长"]}
+};
+const PRIORITY = ["A","B","D","G","C","E","I","J","K","L","F","H"];
+
+const QUESTIONS = [
+ ["你开门回家，它第一反应","扑上来","抬眼看你一眼","叼东西过来","在窝里不动"],
+ ["半夜它盯着你看，你会","抱上床","问它怎么了","装睡","叫它回去睡"],
+ ["你吃饭的时候，它在","蹲你脚边","趴远处看你","上桌边闻","自己吃自己的"],
+ ["它咬坏东西之后，你第一反应","先看它有没有受伤","先吼再心疼","拍下来发朋友","当没看见"],
+ ["你哭的时候，它","过来舔你","坐在旁边不动","躲起来","照常玩"],
+ ["给它拍照的时候","配合看镜头","永远拍糊","只拍得到屁股","要零食才给拍"],
+ ["你出门前，它","门口拦你","趴着看你走","叼鞋给你","继续睡"],
+ ["你洗澡的时候，它","门口守着","进来淋水","在外面叫","无所谓"],
+ ["你躺床上，它","上床贴着你","睡床下","睡门口","回自己窝"],
+ ["你叫它名字","立刻来","耳朵动一下","看你一眼不来","没反应"],
+ ["家里来陌生人，它","挡你前面","躲你身后","冲上去摇尾巴","一直叫"],
+ ["你玩手机不理它，它","把头拱过来","趴旁边叹气","叼东西砸你","自己玩"],
+ ["下雨不能出门，它","在家跑酷","趴窗看","蔫着睡","照样要出门"],
+ ["带它见朋友，它","只认你","跟谁都亲","躲你腿后","满场跑"],
+ ["让你用一个词形容它","家人","孩子","朋友","祖宗"],
+ ["它生病的时候，你","整夜不睡","按医嘱执行","上网查到底","先观察两天"],
+ ["你带它去打针，它","抓着你衣服","自己走进去","全程发抖","没什么反应"],
+ ["它第一次见别的小孩","躲在你后面","凑上去闻","汪了两声","无所谓"],
+ ["你加班很晚回家","它还在门口等","它已经睡了","它把家拆了点","它没反应"],
+ ["周末你有半天闲","带它出门","在家陪它躺着","一起看剧","自己忙自己的"],
+ ["它掉毛期，你","每天梳","忍了","买了吸尘器","让它自己舔"],
+ ["你换了新家具","它先上去试坐","绕着闻一圈","不敢靠近","照常"],
+ ["它半夜叫，你","立刻起来","听一下再决定","喊一声","装睡"],
+ ["你搬了新家","先给它安排窝","让它自己探索","关小房间几天","跟原来一样"],
+ ["它和别的宠物相处","主动凑过去","看你反应","躲开","保持距离"],
+ ["给它剪指甲","你一个人搞不定","它挺配合","要两个人","直接去店里"],
+ ["你出门旅行","送去寄养","托朋友照顾","带上它","装监控看着"],
+ ["它对你叫","你马上应","你等它叫完","你回一句","不理"],
+ ["你在厨房做饭","它蹲门口","它趴远处","它进来转","它在睡觉"],
+ ["早上闹钟响","它先醒","你叫它才起","它赖床","它已经出门等你了"],
+ ["它学会了新动作","你奖励它","你录下来","你继续教下一个","你无所谓"],
+ ["你生气的时候","它躲远","它贴过来","它装乖","它照常"],
+ ["你心情很好","它跟着兴奋","它看你一眼","它来蹭你","它没反应"],
+ ["你换衣服准备出门","它开始紧张","它跑到门口","它看着你","它继续睡"],
+ ["你说「走」","它立刻冲门口","它先看你","它站起来","它没动"],
+ ["你说「不许」","它立刻停","它看你一眼再停","它继续","它当没听见"],
+ ["别人喂它","它不吃","它看你要不要同意","它照吃","它跟人走了"],
+ ["你抱着它","它靠着你","它挣开","它舔你","它睡着了"],
+ ["它在沙发上","你坐它旁边","它让位置","它挪一点","它不动"],
+ ["你叫它过来","立刻来","走两步停","看你不动","当没听见"],
+ ["你给它梳毛","它很享受","它忍一会儿就走","它躲","它抢梳子"],
+ ["你生气不理它","它来哄你","它自己去玩","它趴着看你","它不知道为啥"],
+ ["你带它坐车","它趴窗看","它睡一路","它紧张流口水","它叫全程"],
+ ["它的饭盆空着","按时提醒你","一直叫","坐着等","自己找吃的"],
+ ["你摸别的动物","它挤过来","它躲远","它叫","它无所谓"],
+ ["它犯错被你发现","先认怂","装无辜","跑开","当没发生"],
+ ["你回家晚了","它一直守门口","它在客厅等","它睡了","它生气了"],
+ ["你叫它全名","它知道要挨训","它马上来","它装听不见","它看你一眼"]
+];
+
+const TYPES = [
+ ["A","B","C","D"],["E","F","G","H"],["I","J","K","L"],
+ ["B","C","D","A"],["F","G","H","E"],["J","K","L","I"],
+ ["C","D","A","B"],["G","H","E","F"],["K","L","I","J"],
+ ["D","A","B","C"],["H","E","F","G"],["L","I","J","K"]
+];
+const QS = QUESTIONS.map((q, i) => ({ q: q[0], o: q.slice(1).map((t, k) => [t, TYPES[i % 12][k]]) }));
+
+const CODES = "HB-443G-XAXS,HB-4CP6-5Q3X,HB-4KCK-TQHS,HB-54AQ-KUH2,HB-5LHY-9LV7,HB-6NQS-MPS6,HB-7D83-4KXY,HB-7FK4-GKWL,HB-7SBQ-3JJB,HB-7ZMX-4UA5,HB-8EEU-JQ64,HB-9KEJ-UJ3C,HB-9M3H-PNCN,HB-9RQC-2MUS,HB-9Y6B-QK5J,HB-AGNR-BJH4,HB-ALJT-HG7U,HB-AT2W-QZ6J,HB-ATS2-6NQ4,HB-AUWD-3559,HB-BCK6-9V5B,HB-BDHX-D3N9,HB-BWPL-65EJ,HB-DC67-APWN,HB-F6PM-FFXN,HB-FBDB-UT9P,HB-FHYC-SPX8,HB-FJU6-DBRX,HB-GBFE-XEPZ,HB-GHDN-7VZZ,HB-GN2Z-XG4V,HB-GP68-DL9J,HB-HE9X-Y66K,HB-HLXR-86CR,HB-J7L4-H8UY,HB-KJMS-87FH,HB-KKNS-T6SQ,HB-M7X4-LAWV,HB-MTSA-B4W8,HB-Q9ZK-PAG6,HB-QM4R-K5B5,HB-R3N5-A8UP,HB-R8DT-2V5F,HB-RPS4-4JTF,HB-RQGA-VZG4,HB-SUYQ-EQW2,HB-SWTQ-ADQU,HB-TYNV-SRNF,HB-UFGB-STZ8,HB-UNKD-WLQF,HB-UPTD-JMG2,HB-URFV-TL3F,HB-URV5-HQPW,HB-WEE4-NC35,HB-WQSA-6R8V,HB-WU95-BZJS,HB-WXMH-56NY,HB-XHS4-KKC5,HB-XSBW-R7UH,HB-YBVU-69D7".split(",");
+const $ = id => document.getElementById(id);
+const sGate=$("s-gate"), sIntro=$("s-intro"), sQuiz=$("s-quiz"), sResult=$("s-result");
+
+function unlock(){ sGate.classList.add("hide"); sIntro.classList.remove("hide"); }
+(function(){
+  const saved = localStorage.getItem("hb_code");
+  if (saved && CODES.indexOf(saved) >= 0) { unlock(); return; }
+  $("codeGo").onclick = function(){
+    const v = (($("codeInput").value||"").trim()).toUpperCase();
+    if (CODES.indexOf(v) >= 0) { localStorage.setItem("hb_code", v); $("codeErr").textContent=""; unlock(); }
+    else { $("codeErr").textContent = "激活码不对，检查一下大小写和横杠"; }
+  };
+  $("codeInput").addEventListener("keydown", e => { if(e.key==="Enter") $("codeGo").click(); });
+})();
+
+let idx = 0, score = {}, history = [];
+function reset(){ idx=0; score={}; history=[]; }
+function render(){
+  const q = QS[idx];
+  $("qidx").textContent = "第 " + (idx+1) + " / " + QS.length + " 题";
+  $("qbar").style.width = (idx/QS.length*100) + "%";
+  $("qtext").textContent = q.q;
+  $("qleft").textContent = "剩 " + (QS.length-idx) + " 题";
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach(([text,type])=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = ()=>{ score[type]=(score[type]||0)+1; history.push(type); idx++; idx<QS.length?render():showResult(); };
+    box.appendChild(b);
+  });
+}
+function showResult(){
+  let best = PRIORITY[0];
+  PRIORITY.forEach(k => { if((score[k]||0) > (score[best]||0)) best = k; });
+  const r = RESULTS[best];
+  $("rname").textContent = r.n;
+  $("roneline").textContent = r.o;
+  $("rzone").innerHTML =
+    '<h4>你们大概是这样的</h4><ul>' + r.day.map(t=>"<li>"+t+"</li>").join("") + '</ul>' +
+    '<h4>三个容易踩的坑</h4><ul>' + r.risk.map(t=>"<li>"+t+"</li>").join("") + '</ul>' +
+    '<h4>接下来四周可以这样练</h4><ul>' + r.plan.map(t=>"<li>"+t+"</li>").join("") + '</ul>';
+  sQuiz.classList.add("hide"); sResult.classList.remove("hide"); window.scrollTo(0,0);
+}
+
+$("start").onclick = ()=>{ reset(); sIntro.classList.add("hide"); sQuiz.classList.remove("hide"); render(); };
+$("back").onclick = ()=>{ if(idx>0){ idx--; const last=history.pop(); score[last]=(score[last]||1)-1; if(score[last]<=0) delete score[last]; render(); } };
+$("again").onclick = ()=>{ reset(); sResult.classList.add("hide"); sIntro.classList.remove("hide"); window.scrollTo(0,0); };
+</script>
+</body>
+</html>
