@@ -26,6 +26,14 @@
   .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
   .tip{text-align:center;color:#a09a92;font-size:12px;margin-top:14px}
 
+  .gate{padding:60px 8px 30px;text-align:center}
+  .gate h2{font-size:22px;margin:0 0 10px}
+  .gate p{color:var(--ink2);font-size:13.5px;line-height:1.9;margin:0 0 26px}
+  .gate input{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:13px;
+    background:var(--card);font-size:17px;text-align:center;letter-spacing:2px;color:var(--ink);outline:none}
+  .gate input:focus{border-color:var(--accent)}
+  .gate .err{color:#c0392b;font-size:13px;margin-top:12px;min-height:18px}
+
   .qnum{display:flex;justify-content:space-between;align-items:center;
     color:var(--ink2);font-size:13px;margin:8px 2px 12px}
   .bar{height:5px;background:#e9e3d9;border-radius:99px;overflow:hidden;margin-bottom:22px}
@@ -51,7 +59,17 @@
 <body>
 <div class="wrap">
 
-  <section id="s-intro">
+  <section id="s-gate">
+    <div class="gate">
+      <h2>请输入激活码</h2>
+      <p>激活码在你下单后由客服发送<br>一个码可重复使用 24 小时</p>
+      <input id="codeInput" placeholder="HG-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+      <div class="err" id="codeErr"></div>
+      <button class="btn" id="codeGo" style="margin-top:10px">进入测试</button>
+    </div>
+  </section>
+
+  <section id="s-intro" class="hide">
     <div class="hero">
       <h1>你和你的狗<br>到底是哪种关系</h1>
       <p>15 道题，3 分钟。</p>
@@ -143,9 +161,31 @@ const QUESTIONS = [
  {q:"让你用一个词形容它",o:[["家人","A"],["孩子","B"],["朋友","G"],["祖宗","F"],["室友","C"]]}
 ];
 
-let idx = 0, score = {}, history = [];
+const CODES = "HG-24CV-N9LL,HG-28S8-8W97,HG-2VX4-3FLP,HG-2WPW-24VK,HG-3DPF-BE7C,HG-3QTN-YRR5,HG-3SHZ-8WVG,HG-3UJH-2KNU,HG-44CP-EP54,HG-5H44-URW4,HG-5MDN-TS7K,HG-6CYJ-YP93,HG-7VY3-V566,HG-86FF-EZLP,HG-8HBR-W3CK,HG-9L74-E3QQ,HG-9WAK-K5ZE,HG-BEP6-CM4X,HG-C4RN-9WGJ,HG-C9DB-QT2X,HG-CA74-35LS,HG-CK2X-MTXH,HG-D266-VBHX,HG-D7NB-DEDC,HG-DKM6-N8BB,HG-F4D4-6M36,HG-FA93-CYCB,HG-G729-SN5Y,HG-GK53-8ZGN,HG-GTAM-SW2Z,HG-HQVQ-4TAJ,HG-JTSH-8BW4,HG-K6BQ-G4LC,HG-K8XK-C4XH,HG-KL4K-PVMQ,HG-KLG3-Q7TZ,HG-M8QG-MTHN,HG-MV7W-SD8G,HG-NJD3-HVC8,HG-NJF6-CUKA,HG-NMZB-SK53,HG-P2XP-EMS8,HG-P487-Q9L9,HG-P76W-NB5D,HG-PRVE-DNWZ,HG-R3G6-LN9V,HG-RWWU-GQ25,HG-T3MU-EYWX,HG-T7U9-URT6,HG-TY8F-2758,HG-UD4M-LQW8,HG-UGDY-QRBU,HG-VSYH-CLC7,HG-WKHC-Y9FC,HG-WTR6-5FYA,HG-WUN6-4AU4,HG-XXZL-2BAA,HG-Y2EL-3JGK,HG-Z33E-BWGN,HG-ZHXU-J5HB".split(",");
 const $ = id => document.getElementById(id);
-const sIntro=$("s-intro"), sQuiz=$("s-quiz"), sResult=$("s-result");
+const sGate=$("s-gate"), sIntro=$("s-intro"), sQuiz=$("s-quiz"), sResult=$("s-result");
+
+function unlock(){
+  sGate.classList.add("hide");
+  sIntro.classList.remove("hide");
+}
+(function(){
+  const saved = localStorage.getItem("hg_code");
+  if (saved && CODES.indexOf(saved) >= 0) { unlock(); return; }
+  $("codeGo").onclick = function(){
+    const v = ($("codeInput").value || "").trim().toUpperCase();
+    if (CODES.indexOf(v) >= 0) {
+      localStorage.setItem("hg_code", v);
+      $("codeErr").textContent = "";
+      unlock();
+    } else {
+      $("codeErr").textContent = "激活码不对，检查一下大小写和横杠";
+    }
+  };
+  $("codeInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("codeGo").click(); });
+})();
+
+let idx = 0, score = {}, history = [];
 function reset(){ idx=0; score={}; history=[]; }
 function add(l,n){ score[l]=(score[l]||0)+n; }
 
